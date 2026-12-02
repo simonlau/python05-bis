@@ -1,6 +1,8 @@
 [project]
 name = "python05-bis"
 version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
 requires-python = ">=3.10"
 dependencies = []
 
@@ -21,7 +23,7 @@ select = [
     "pedantic",
     "restriction",
 ]
-extend-select = ["ANN", "PYI", "blanket-type-ignore"]
+extend-select = ["ANN", "PYI", "blanket-type-ignore", "line-too-long"]
 
 ignore = [
     "undocumented-public-module",
@@ -38,6 +40,7 @@ ignore = [
     "missing-copyright-notice",
     "print",
 ]
+
 
 # Ensure you enforce type checking annotations strictly
 [tool.ruff.lint.flake8-annotations]
@@ -62,6 +65,8 @@ ignore_missing_imports = true
 warn_return_any = true
 warn_unused_configs = true
 show_error_codes = true
+warn_unreachable = true
+enable_error_code = ["exhaustive-match"]
 
 [tool.ty.src]
 exclude = [".agents"]
@@ -90,6 +95,5 @@ division-by-zero = "warn"
 possibly-missing-attribute = "warn"
 possibly-missing-import = "warn"
 
-
 [dependency-groups]
-dev = ["allowed>=1.5.4", "pytype>=2024.10.11"]
+dev = []
