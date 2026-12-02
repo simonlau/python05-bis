@@ -7,14 +7,13 @@ import sys
 
 def main() -> None:
     is_in_venv = sys.prefix != sys.base_prefix
-    status = (
-        "The laboratory is sealed"
-        if is_in_venv
-        else "You are working in the open"
-    )
+    if is_in_venv:
+        status = "The laboratory is sealed"
+    else:
+        status = "You are working in the open:"
     print(f"LABORATORY STATUS {status}:\n")
 
-    print(f"Current Python: {sys.base_prefix}")
+    print(f"Current Python: {sys.executable}")
     if not is_in_venv:
         print("Virtual Environment: None detected")
     else:
@@ -23,13 +22,18 @@ def main() -> None:
         print(f"Virtual Environment: {venv_dir}")
         print(f"Environment Path: {sys.prefix}")
 
+    if len(site.getsitepackages()) < 0:
+        reagent_install_path = ""
+    else:
+        reagent_install_path = site.getsitepackages()[0]
+
     if is_in_venv:
         msg = f"""
 SUCCESS: You are working in an isolated environment!
 Safe to install reagents without affecting the global system.
 
 Reagent installation path:
-{site.getsitepackages()}
+{reagent_install_path}
 """
     else:
         msg = """

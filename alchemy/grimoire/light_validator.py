@@ -7,9 +7,9 @@ ValidateResult: TypeAlias = tuple[Result, str]
 
 
 def validate_ingredients(ingredients: str) -> ValidateResult:
-    valid_list = light_spell_allowed_ingredients()
+    valid_set = set(light_spell_allowed_ingredients())
     input_list = ingredients.split()
-    result = any(True for x in input_list if x in valid_list)
+    result = any(x.lower() in valid_set for x in input_list)
     if result:
         return "VALID", ingredients
     return "INVALID", ingredients
