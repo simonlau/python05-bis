@@ -11,9 +11,9 @@ def main() -> None:
     print("Testing the hidden create_earth:", end="")
     try:
         # ty: ignore[missing-attribute]
-        print(f"{alchemy.create_earth()}")
-    except ImportError as error:
-        print(f"{error}")
+        print(f"{alchemy.create_earth()}")  # type: ignore[attr-defined]
+    except AttributeError as error:
+        print(error)
 
 
 if __name__ == "__main__":
