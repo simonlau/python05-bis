@@ -10,7 +10,7 @@ def main() -> None:
     if is_in_venv:
         status = "The laboratory is sealed"
     else:
-        status = "You are working in the open:"
+        status = "You are working in the open"
     print(f"LABORATORY STATUS {status}:\n")
 
     print(f"Current Python: {sys.executable}")
@@ -22,7 +22,7 @@ def main() -> None:
         print(f"Virtual Environment: {venv_dir}")
         print(f"Environment Path: {sys.prefix}")
 
-    if len(site.getsitepackages()) < 0:
+    if len(site.getsitepackages()) < 1:
         reagent_install_path = ""
     else:
         reagent_install_path = site.getsitepackages()[0]
