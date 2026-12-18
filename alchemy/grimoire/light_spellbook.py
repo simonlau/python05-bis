@@ -11,10 +11,5 @@ def light_spell_record(spell_name: str, ingredients: str) -> str:
     # ruff: ignore[import-outside-top-level]
     from alchemy.grimoire.light_validator import validate_ingredients
 
-    result = validate_ingredients(ingredients)
-    match result:
-        case ["VALID", _]:
-            decision = "recorded"
-        case ["INVALID", _]:
-            decision = "rejected"
-    return f"{spell_name} {decision}"
+    status, validated_ingredients = validate_ingredients(ingredients)
+    return f"{spell_name} ({validated_ingredients} - {status})"
