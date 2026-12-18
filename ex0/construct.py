@@ -11,7 +11,7 @@ def main() -> None:
         status = "The laboratory is sealed"
     else:
         status = "You are working in the open"
-    print(f"LABORATORY STATUS {status}:\n")
+    print(f"LABORATORY STATUS: {status}\n")
 
     print(f"Current Python: {sys.executable}")
     if not is_in_venv:
